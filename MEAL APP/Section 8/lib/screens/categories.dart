@@ -23,11 +23,7 @@ class CategoriesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text("MEAL APP"),
-      ),
-      body: GridView(
+       return GridView(
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: 2,
           childAspectRatio: 2/1,
@@ -43,8 +39,7 @@ class CategoriesScreen extends StatelessWidget {
              },
            ),
         ],
-      ),
-    );
+      );
   }
 
 }
