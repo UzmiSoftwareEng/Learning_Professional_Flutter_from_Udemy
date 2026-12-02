@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:home_screen/models/meal.dart';
 import 'package:home_screen/screens/categories.dart';
 import 'package:home_screen/screens/meals.dart';
 
@@ -12,6 +13,33 @@ class TabsScreen extends StatefulWidget {
   }
  class _TabsScreenState extends State<TabsScreen> {
      int _selectPageIndex = 0;
+     final List<Meal> _favoriteMeals = [];
+
+     void _showMessage(String message) {
+       ScaffoldMessenger.of(context).clearSnackBars();
+       ScaffoldMessenger.of(context).showSnackBar(
+           SnackBar(
+             duration: Duration(seconds: 3),
+             content: Text(message),
+             ),
+           );
+         }
+
+     void _toggleMealFavoriteStatus(Meal meal) {
+       final isExisting = _favoriteMeals.contains(meal);
+
+       if (isExisting) {
+         setState(() {
+           _favoriteMeals.remove(meal);
+         });
+         _showMessage('Meal is no longer a favorite');
+       }else {
+         setState(() {
+           _favoriteMeals.add(meal);
+         });
+         _showMessage('Marked as favorite');
+       }
+     }
 
      void _selectPage(int index) {
        setState(() {
@@ -21,12 +49,17 @@ class TabsScreen extends StatefulWidget {
 
   @override
   Widget build(BuildContext context) {
-       Widget activeScreen = const CategoriesScreen();
+       Widget activeScreen = CategoriesScreen(
+         onToggleFavorite: _toggleMealFavoriteStatus,
+       );
        var activeScreenTitle = 'Categories';
 
        if (_selectPageIndex == 1){
-         activeScreen = MealsScreen(title: 'Favourites', meals: []);
-         //activeScreenTitle = 'Your Favourite';
+         activeScreen = MealsScreen(
+           meals: _favoriteMeals,
+           onToggleFavorite: _toggleMealFavoriteStatus,
+         );
+           activeScreenTitle = 'Your Favourite';
        }
     return Scaffold(
       appBar: AppBar(
