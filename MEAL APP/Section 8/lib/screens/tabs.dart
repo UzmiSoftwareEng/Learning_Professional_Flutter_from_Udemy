@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:home_screen/models/meal.dart';
 import 'package:home_screen/screens/categories.dart';
 import 'package:home_screen/screens/meals.dart';
+import 'package:home_screen/widgets/drawer_widget.dart';
 
 class TabsScreen extends StatefulWidget {
   const TabsScreen({super.key});
@@ -65,6 +66,7 @@ class TabsScreen extends StatefulWidget {
       appBar: AppBar(
         title: Text(activeScreenTitle),
       ),
+      drawer: DrawerWidget(),
       body: activeScreen,
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _selectPageIndex,
