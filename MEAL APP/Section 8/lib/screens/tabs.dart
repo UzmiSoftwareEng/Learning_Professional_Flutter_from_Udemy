@@ -48,6 +48,13 @@ class TabsScreen extends StatefulWidget {
        });
      }
 
+     void _setScreen(String identifier) {
+       if (identifier == 'Settings') {
+       } else {
+         Navigator.of(context).pop();
+       }
+     }
+
   @override
   Widget build(BuildContext context) {
        Widget activeScreen = CategoriesScreen(
@@ -66,7 +73,7 @@ class TabsScreen extends StatefulWidget {
       appBar: AppBar(
         title: Text(activeScreenTitle),
       ),
-      drawer: DrawerWidget(),
+      drawer: DrawerWidget(onSelectScreen: _setScreen,),
       body: activeScreen,
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _selectPageIndex,

@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
 
 class DrawerWidget extends StatelessWidget{
-  const DrawerWidget({super.key});
+  const DrawerWidget({
+    super.key,
+    required this.onSelectScreen,
+  });
+
+  final void Function(String identifier) onSelectScreen;
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +49,10 @@ class DrawerWidget extends StatelessWidget{
               color: Theme.of(context).colorScheme.onSurface,
               fontSize: 20
             ),),
-            onTap: () {} ,
+            onTap: () {
+              onSelectScreen('Meals'
+              );
+            } ,
           ),
           ListTile(
             leading: Icon(Icons.settings,
@@ -55,7 +63,9 @@ class DrawerWidget extends StatelessWidget{
               color: Theme.of(context).colorScheme.onSurface,
               fontSize: 20
             ),),
-            onTap: () {},
+            onTap: () {
+              onSelectScreen('Settings');
+            },
           )
         ],
       )
