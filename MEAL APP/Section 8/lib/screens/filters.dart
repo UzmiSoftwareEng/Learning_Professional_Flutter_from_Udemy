@@ -13,6 +13,9 @@ class FiltersScreen extends StatefulWidget{
 
 class _FiltersScreenState extends State<FiltersScreen> {
   var _glutenFreeFilterSet = false;
+  var _lactoseFreeFilterSet = false;
+  var _vegetarianFilterSet = false;
+  var _veganFilterSet = false;
 
   @override
   Widget build(BuildContext context) {
@@ -54,6 +57,72 @@ class _FiltersScreenState extends State<FiltersScreen> {
              activeThumbColor: Theme.of(context).colorScheme.tertiary,
              contentPadding: EdgeInsets.only(left: 30, right: 20),
            ),
+          SwitchListTile(
+            value: _lactoseFreeFilterSet,
+            onChanged: (isCorrect) {
+              setState(() {
+                _lactoseFreeFilterSet = isCorrect;
+              });
+            },
+            title: Text(
+              'Lactose-free',
+              style:  Theme.of(context).textTheme.titleLarge!.copyWith(
+                color: Theme.of(context).colorScheme.onSurface,
+              ),
+            ),
+            subtitle: Text(
+              'Only include lactose-free meal',
+              style:  Theme.of(context).textTheme.titleMedium!.copyWith(
+                color: Theme.of(context).colorScheme.onSurface,
+              ),
+            ),
+            activeThumbColor: Theme.of(context).colorScheme.tertiary,
+            contentPadding: EdgeInsets.only(left: 30, right: 20),
+          ),
+          SwitchListTile(
+            value: _vegetarianFilterSet,
+            onChanged: (isCorrect) {
+              setState(() {
+                _vegetarianFilterSet = isCorrect;
+              });
+            },
+            title: Text(
+              'Vegetarian',
+              style:  Theme.of(context).textTheme.titleLarge!.copyWith(
+                color: Theme.of(context).colorScheme.onSurface,
+              ),
+            ),
+            subtitle: Text(
+              'Only include vegetarian meal',
+              style:  Theme.of(context).textTheme.titleMedium!.copyWith(
+                color: Theme.of(context).colorScheme.onSurface,
+              ),
+            ),
+            activeThumbColor: Theme.of(context).colorScheme.tertiary,
+            contentPadding: EdgeInsets.only(left: 30, right: 20),
+          ),
+          SwitchListTile(
+            value: _veganFilterSet,
+            onChanged: (isCorrect) {
+              setState(() {
+                _veganFilterSet = isCorrect;
+              });
+            },
+            title: Text(
+              'Vegan',
+              style:  Theme.of(context).textTheme.titleLarge!.copyWith(
+                color: Theme.of(context).colorScheme.onSurface,
+              ),
+            ),
+            subtitle: Text(
+              'Only include vegan meal',
+              style:  Theme.of(context).textTheme.titleMedium!.copyWith(
+                color: Theme.of(context).colorScheme.onSurface,
+              ),
+            ),
+            activeThumbColor: Theme.of(context).colorScheme.tertiary,
+            contentPadding: EdgeInsets.only(left: 30, right: 20),
+          ),
         ],
       ),
     );
