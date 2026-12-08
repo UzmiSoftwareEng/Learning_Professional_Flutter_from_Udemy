@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:home_screen/models/meal.dart';
 import 'package:home_screen/screens/categories.dart';
+import 'package:home_screen/screens/filters.dart';
 import 'package:home_screen/screens/meals.dart';
 import 'package:home_screen/widgets/drawer_widget.dart';
 
@@ -49,7 +50,13 @@ class TabsScreen extends StatefulWidget {
      }
 
      void _setScreen(String identifier) {
+       Navigator.of(context).pop();
        if (identifier == 'Settings') {
+         Navigator.of(context).push(
+           MaterialPageRoute(
+             builder: (ctx) => FiltersScreen(),
+           ),
+         );
        } else {
          Navigator.of(context).pop();
        }

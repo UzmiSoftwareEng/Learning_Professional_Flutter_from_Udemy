@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:home_screen/screens/tabs.dart';
+import 'package:home_screen/widgets/drawer_widget.dart';
 
 class FiltersScreen extends StatefulWidget{
   const FiltersScreen({super.key});
@@ -18,6 +20,16 @@ class _FiltersScreenState extends State<FiltersScreen> {
       appBar: AppBar(
         title: Text('My Filters'),
       ),
+      drawer: DrawerWidget(onSelectScreen: (identifier) {
+        Navigator.of(context).pop();
+        if (identifier == 'meals') {
+          Navigator.of(context).push(
+            MaterialPageRoute(builder: (ctx) =>
+                TabsScreen(),
+            ),
+          );
+         }
+      }),
       body: Column(
         children: [
            SwitchListTile(
@@ -39,7 +51,7 @@ class _FiltersScreenState extends State<FiltersScreen> {
                color: Theme.of(context).colorScheme.onSurface,
                ),
              ),
-             activeColor: Theme.of(context).colorScheme.tertiary,
+             activeThumbColor: Theme.of(context).colorScheme.tertiary,
              contentPadding: EdgeInsets.only(left: 30, right: 20),
            ),
         ],
