@@ -1,9 +1,18 @@
 import 'package:flutter/material.dart';
+
+import 'package:home_screen/data/dummy_data.dart';
 import 'package:home_screen/models/meal.dart';
 import 'package:home_screen/screens/categories.dart';
 import 'package:home_screen/screens/filters.dart';
 import 'package:home_screen/screens/meals.dart';
 import 'package:home_screen/widgets/drawer_widget.dart';
+
+const kInitialFilters = {
+  Filter.glutenFree: false,
+  Filter.lactoseFree: false,
+  Filter.vegetarian: false,
+  Filter.vegan: false,
+};
 
 class TabsScreen extends StatefulWidget {
   const TabsScreen({super.key});
@@ -16,6 +25,7 @@ class TabsScreen extends StatefulWidget {
  class _TabsScreenState extends State<TabsScreen> {
      int _selectPageIndex = 0;
      final List<Meal> _favoriteMeals = [];
+     Map<Filter , bool> _selectedFilters = kInitialFilters;
 
      void _showMessage(String message) {
        ScaffoldMessenger.of(context).clearSnackBars();
@@ -54,17 +64,37 @@ class TabsScreen extends StatefulWidget {
        if (identifier == 'Settings') {
        final result = await Navigator.of(context).push<Map<Filter, bool>>(
            MaterialPageRoute(
-             builder: (ctx) => FiltersScreen(),
+             builder: (ctx) => FiltersScreen(currentFilters: _selectedFilters,),
            ),
          );
-       print(result);
+
+          setState(() {
+            _selectedFilters = result ?? kInitialFilters;
+          });
        }
      }
 
   @override
   Widget build(BuildContext context) {
+       final availableMeals = dummyMeals.where((meal) {
+          if (_selectedFilters[Filter.glutenFree]! && meal.isGlutenFree) {
+            return false;
+          }
+          if (_selectedFilters[Filter.lactoseFree]! && meal.isLactoseFree) {
+            return false;
+          }
+          if (_selectedFilters[Filter.vegetarian]! && meal.isVegetarian) {
+            return false;
+          }
+          if (_selectedFilters[Filter.vegan]! && meal.isVegan) {
+            return false;
+          }
+          return true;
+       }).toList();
+
        Widget activeScreen = CategoriesScreen(
          onToggleFavorite: _toggleMealFavoriteStatus,
+         availableMeals: availableMeals,
        );
        var activeScreenTitle = 'Categories';
 
