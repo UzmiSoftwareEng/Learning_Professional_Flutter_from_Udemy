@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:home_screen/screens/tabs.dart';
-import 'package:home_screen/widgets/drawer_widget.dart';
 
 enum Filter {
   glutenFree,
