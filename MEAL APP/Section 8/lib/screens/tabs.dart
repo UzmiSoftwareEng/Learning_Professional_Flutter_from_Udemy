@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:home_screen/data/dummy_data.dart';
 import 'package:home_screen/models/meal.dart';
@@ -6,6 +7,8 @@ import 'package:home_screen/screens/categories.dart';
 import 'package:home_screen/screens/filters.dart';
 import 'package:home_screen/screens/meals.dart';
 import 'package:home_screen/widgets/drawer_widget.dart';
+import 'package:home_screen/Providers/meals_provider.dart';
+
 
 const kInitialFilters = {
   Filter.glutenFree: false,
@@ -14,15 +17,15 @@ const kInitialFilters = {
   Filter.vegan: false,
 };
 
-class TabsScreen extends StatefulWidget {
+class TabsScreen extends ConsumerStatefulWidget {
   const TabsScreen({super.key});
 
   @override
-  State<TabsScreen> createState() {
+  ConsumerState<TabsScreen> createState() {
     return _TabsScreenState();
     }
   }
- class _TabsScreenState extends State<TabsScreen> {
+ class _TabsScreenState extends ConsumerState<TabsScreen> {
      int _selectPageIndex = 0;
      final List<Meal> _favoriteMeals = [];
      Map<Filter , bool> _selectedFilters = kInitialFilters;
@@ -76,7 +79,8 @@ class TabsScreen extends StatefulWidget {
 
   @override
   Widget build(BuildContext context) {
-       final availableMeals = dummyMeals.where((meal) {
+       final meals = ref.watch(mealsProvider);
+       final availableMeals = meals.where((meal) {
           if (_selectedFilters[Filter.glutenFree]! && meal.isGlutenFree) {
             return false;
           }
